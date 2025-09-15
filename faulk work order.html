@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FAULK Tech Work Order Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --card-bg: #fff;
+      --primary: #222;
+      --border: #e0e3e8;
+      --input-bg: #f7f8fa;
+      --input-border: #c6c9ce;
+      --focus: #2b6cb0;
+      --shadow: 0 4px 20px rgba(0,0,0,0.10);
+      --radius: 12px;
+      --accent: #2b6cb0;
+      --error: #c53030;
+      --success: #2f855a;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+    .card {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem 2rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .card h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.75rem 0;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    label {
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+      letter-spacing: 0.01em;
+    }
+    input[type="text"], textarea {
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      font-size: 1rem;
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--focus);
+      background: #fff;
+    }
+    textarea {
+      min-height: 92px;
+      max-height: 200px;
+      font-family: inherit;
+    }
+    .counter {
+      font-size: 0.93em;
+      color: #555;
+      text-align: right;
+      margin-top: 2px;
+      margin-bottom: -4px;
+    }
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.3rem;
+    }
+    .radio-group label {
+      font-weight: 400;
+      font-size: 1rem;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    .radio-group input[type="radio"] {
+      accent-color: var(--accent);
+      margin-right: 0.35em;
+      vertical-align: middle;
+    }
+    .submit-btn {
+      margin-top: 0.5rem;
+      padding: 0.85rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(43,108,176,0.10);
+      cursor: pointer;
+      transition: background 0.18s;
+      outline-offset: 2px;
+      letter-spacing: 0.01em;
+      width: 100%;
+    }
+    .submit-btn:focus {
+      background: #18446b;
+      outline: 2px solid var(--focus);
+    }
+    .submit-btn:active {
+      background: #18446b;
+    }
+    .msg {
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin: 0.25rem 0 0.5rem 0;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+    .msg.success {
+      background: #e6fffa;
+      color: var(--success);
+      border: 1.5px solid #b7f5e1;
+    }
+    .msg.error {
+      background: #fff5f5;
+      color: var(--error);
+      border: 1.5px solid #fed7d7;
+    }
+    footer {
+      text-align: center;
+      padding: 1.3rem 0 0.9rem 0;
+      font-size: 0.98em;
+      color: #999;
+      letter-spacing: 0.01em;
+      margin-top: auto;
+    }
+    @media (max-width: 500px) {
+      .card {
+        padding: 1.2rem 0.7rem 1.3rem 0.7rem;
+      }
+      .card h1 {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>FAULK Tech Work Order</h1>
+      <form id="workorder-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="teacherName">Teacher Name<span aria-hidden="true" style="color:red;">*</span></label>
+          <input type="text" id="teacherName" name="Teacher Name" required autocomplete="name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="roomNumber">Room Number / Location<span aria-hidden="true" style="color:red;">*</span></label>
+          <input type="text" id="roomNumber" name="Room Number / Location" required maxlength="30" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="description">Description of the Problem<span aria-hidden="true" style="color:red;">*</span></label>
+          <textarea id="description" name="Description of the Problem" required maxlength="500"></textarea>
+          <div class="counter" id="desc-counter">0 / 500</div>
+        </div>
+        <div class="field">
+          <label>Urgency<span aria-hidden="true" style="color:red;">*</span></label>
+          <div class="radio-group" role="radiogroup" aria-required="true">
+            <label for="urgency-low">
+              <input type="radio" id="urgency-low" name="Urgency" value="Low" required> Low
+            </label>
+            <label for="urgency-medium">
+              <input type="radio" id="urgency-medium" name="Urgency" value="Medium"> Medium
+            </label>
+            <label for="urgency-high">
+              <input type="radio" id="urgency-high" name="Urgency" value="High"> High
+            </label>
+          </div>
+        </div>
+        <input type="hidden" name="_subject" value="New Work Order Submitted">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <button type="submit" class="submit-btn">Submit Work Order</button>
+      </form>
+      <div id="form-message" style="display:none;"></div>
+    </div>
+  </main>
+  <footer>
+    Faulk MS &bull; Technology Services
+  </footer>
+  <script>
+    // Live character counter for textarea
+    const desc = document.getElementById('description');
+    const counter = document.getElementById('desc-counter');
+    desc.addEventListener('input', function() {
+      const len = desc.value.length;
+      counter.textContent = `${len} / 500`;
+      if (len > 500) {
+        desc.value = desc.value.substring(0, 500);
+        counter.textContent = "500 / 500";
+      }
+    });
+
+    // Form submission via AJAX
+    const form = document.getElementById('workorder-form');
+    const msgBox = document.getElementById('form-message');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Hide any previous messages
+      msgBox.style.display = 'none';
+      msgBox.className = '';
+
+      // Collect form data
+      const fd = new FormData(form);
+
+      // Ensure radio is selected (required doesn't work perfectly for radios in JS submit)
+      if (!fd.get('Urgency')) {
+        showMessage('Please select an urgency level.', 'error');
+        return;
+      }
+
+      // Validate required fields
+      let missing = false;
+      ['Teacher Name', 'Room Number / Location', 'Description of the Problem'].forEach(field => {
+        if (!fd.get(field) || !fd.get(field).trim()) missing = true;
+      });
+      if (missing) {
+        showMessage('Please fill out all required fields.', 'error');
+        return;
+      }
+
+      // Validate textarea length
+      if (fd.get('Description of the Problem').length > 500) {
+        showMessage('Description is too long (max 500 characters).', 'error');
+        return;
+      }
+
+      // Prepare POST to Formsubmit.co AJAX endpoint
+      fetch('https://formsubmit.co/ajax/help@faulktst.on.spiceworks.com', {
+        method: 'POST',
+        body: fd,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(async resp => {
+        if (!resp.ok) throw new Error('Network error');
+        const data = await resp.json();
+        if (data.success === 'true' || data.success === true) {
+          form.reset();
+          counter.textContent = '0 / 500';
+          showMessage('Your FAULK Tech Work Order has been submitted.', 'success');
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      })
+      .catch(err => {
+        showMessage('Sorry, there was a problem submitting your work order. Please try again later.', 'error');
+      });
+    });
+
+    function showMessage(msg, type) {
+      msgBox.textContent = msg;
+      msgBox.className = 'msg ' + type;
+      msgBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
